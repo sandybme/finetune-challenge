@@ -1,0 +1,37 @@
+======================================================================
+PERPLEXITY — Before vs After Fine-Tuning
+======================================================================
+Model                                   Before      After     Change
+--------------------------------------------------------------------
+Full GPT-2 Medium (24 blocks)            33.78      26.20      -7.58
+======================================================================
+
+SAMPLE GENERATIONS — AFTER FINE-TUNING (Full GPT-2 Medium)
+======================================================================
+
+PROMPT: The BMW
+  [FULL  fine-tuned] : The BMW i3 2.0T is the latest version of a compact family sport sedan from MINI, which also produces four-wheel drive models like the R 820 and M 7 Series EVs — both popular vehicles in Europe but not yet available for sale here globally. The new model combines several successful technologies into one premium offering: top speed (150 km/h), balanced handling with superb driving dynamics;
+  [REDUCED fine-tuned] : The BMW iX3 and the Acura NSX Touring will be available in spring 2017.
+“Our partnership with Mercedes‑Benz continues to strengthen our strong, stable position across all segments of global mobility – including automotive consumption by consumers," said Jens Klingmann, President ”s Executive Vice President for Media Services & Marketing Communications at Hesse Automobile AG (Germany). "We are thrilled
+----------------------------------------------------------------------
+
+PROMPT: The new BMW
+  [FULL  fine-tuned] : The new BMW i3:
+’Its performance is superb, even more so than the previous model. Its aerodynamics are a welcome addition to its compact design and it looks great on any road surface; in fact, we can actually drive without worrying about visibility from other vehicles at all times thanks mainly not only because of this highly visible rear wing but also due primarily as part (but by no means exclusively)
+  [REDUCED fine-tuned] : The new BMW iX3 sports a sporty, aggressive and powerful platform. Its compact size combined with the unique driving dynamics of its premium exterior make it perfect for everyday drivers looking to explore an exclusive lifestyle in all-electric vehicles. An intelligent technology enhances agility by providing steering inputs that can be adjusted dynamically through two advanced modes: dynamic paddle control (DCC) or active stability management systems ("ASM"). The
+----------------------------------------------------------------------
+
+PROMPT: BMW's commitment to 
+  [FULL  fine-tuned] : BMW's commitment to ÂEfficient and Intelligent Mobility”. It provides customers with the latest in electrified mobility solutions, including fully electric vehicles (EVs) for delivery at its customer sites worldwide – a leading technology partner of BMW Group throughout Asia-Pacific region. The new 2040 strategy also includes significant investments into energy storage: from 2020 onwards, it will invest up 40 billion euros globally across all phases of development
+  [REDUCED fine-tuned] : BMW's commitment to ��autonomous driving” remains firmly rooted and the BMW i3 takes that into account. The new, fully electrified version of this highly anticipated model combines active safety features with intelligent braking systems in a truly sporty package designed for everyday use on city streets and highways. At just 925 kilograms (2160 pounds), it is lighter than its predecessor but offers even more dynamic handling capabilities thanks largely
+----------------------------------------------------------------------
+
+PROMPT: The all-electric BMW i
+  [FULL  fine-tuned] : The all-electric BMW i3 (all models except the 7 Series, which is based on a new platform) features an electric motor with 100 kW and output of 1,500 hp. The motors are also independently controlled from within its system through direct access to software via Bluetooth® technology – upending previous assumptions about what makes autonomous vehicles capable in this way.[7] As for fuel consumption: as previously reported, during testing at
+  [REDUCED fine-tuned] : The all-electric BMW iX3 will hit the market starting in spring 2016. The electrification programme is fully aligned with Munich Electric Group, which provides state of play for electric vehicles worldwide and optimises both their use and deployment across an extensive network. At its core, this ensures that even within a large city such as Hamburg – one industry leader on battery technology development today -- batteries can be easily converted to new forms or used
+----------------------------------------------------------------------
+
+PROMPT: BMW located in
+  [FULL  fine-tuned] : BMW located in Munich, Germany. BMW Group and the Mercedes-Benz Team have always had a close working relationship throughout their history with its motorsport operations – for example, winning races at Spa (1946), Nürburgring (1980) or Daytona 500 Race of Champions XXIXIII ('91). On Saturday night, however: once again they will be competing as competitors on one day only! In just ten
+  [REDUCED fine-tuned] : BMW located in a central location. The BMW Group is not only the world's largest manufacturer of passenger vehicles but also one with an extensive and dynamic customer base, which includes many international brands such as Rolls-Royce (UK), Mercedes Benz Motorrad (Germany) - leading premium brand – MINI USA/Cadillac ULS model range from Daimler AG & Cadillac R models; Volvo S40 electric
+----------------------------------------------------------------------

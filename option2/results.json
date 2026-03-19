@@ -1,0 +1,40 @@
+{
+  "dataset": {
+    "articles": 35,
+    "train_chunks": 259,
+    "eval_chunks": 13,
+    "seq_len": 256,
+    "stride": 128,
+    "epochs": 10
+  },
+  "training_config": {
+    "optimizer": "AdamW",
+    "loss": "CrossEntropyLoss (next-token prediction)",
+    "learning_rate": 2e-05,
+    "weight_decay": 0.1,
+    "dropout": 0.2,
+    "batch_size": 4,
+    "grad_accumulation": 4,
+    "effective_batch_size": 16,
+    "warmup_steps": 30
+  },
+  "full_model": {
+    "params": 354823168,
+    "blocks": 24,
+    "train_time_sec": 488.0206723213196,
+    "baseline_perplexity": 33.78022469613097,
+    "final_perplexity": 26.19974010805777,
+    "final_train_loss": 2.356019973754883,
+    "avg_qa_log_prob": -3.7181915544133517
+  },
+  "reduced_model": {
+    "params": 342226944,
+    "blocks": 23,
+    "removed_block": 12,
+    "train_time_sec": 472.85538244247437,
+    "baseline_perplexity": 35.322370531425605,
+    "final_perplexity": 27.24682387290169,
+    "final_train_loss": 2.4996776580810547,
+    "avg_qa_log_prob": -3.953942663214548
+  }
+}

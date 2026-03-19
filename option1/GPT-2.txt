@@ -1,0 +1,45 @@
+======================================================================
+BASELINE — Pre-trained GPT-2 Medium (NO fine-tuning)
+======================================================================
+
+Baseline perplexity (full):    33.78
+Baseline perplexity (reduced): 35.32
+
+======================================================================
+BASELINE GENERATIONS
+======================================================================
+
+PROMPT: The BMW
+  [BASE FULL]    : The BMW i3 2.0T is the company's latest offering, though it shares many of the same design elements from the 2016 version as well – and that gives you a sense for just how different this car can be on paper.
+
+  [BASE REDUCED] : The BMW's 4.5 liter twin turbo engine is a direct competitor of the four-cylinder M3, but it uses more fuel and produces less torque at idle to maintain that advantage until boost pressure drops off during acceleration or braking maneuvers.
+ BMW 3 Series R: The 5th Generation (2014 – 2018) Is It Still A V8?     In terms if performance numbers you're
+----------------------------------------------------------------------
+
+PROMPT: The new BMW
+  [BASE FULL]    : The new BMW X5 was announced by the company in July and will be available on two models: the Z3 sport sedan and the M4 hatchback.
+- Advertisement -
+
+ "We are very excited to have such a dynamic lineup of vehicles as we launch this year," said Frank von Hippel, CEO for ATSC (Automotive Television Certification Council). "In addition – because it is part production
+  [BASE REDUCED] : The new BMW i8 and its successor are already making waves in the Japanese market. The car's 2-liter turbocharged, four cylinder engine will hit 120 horsepower when it arrives this year to make way for a 6th gen 3.0 liter V6 with more than 100 horsepower at 4200 rpm. It might be hard on power steering but that doesn't mean you can't enjoy some of BMWs finest
+----------------------------------------------------------------------
+
+PROMPT: BMW's commitment to 
+  [BASE FULL]    : BMW's commitment to  the sport. The company is committed, of course: the next generation BMW 5 Series and 6 Series are due in 2017; a production version will be unveiled at the Frankfurt Motor Show this summer.
+As for how much it'll cost – that doesn't seem clear yet, either way we're looking at around $100 million or so (£78m). It seems likely that if you buy one
+  [BASE REDUCED] : BMW's commitment to  making the next generation of its vehicles and brands.
+For all this, BMW is well placed to profit from these investments: sales in 2016 were up 19% year-on - for example, 1.1 million units helped make their cars more attractive than ever before (see chart). And as such, they are also a company that has enjoyed strong growth over recent years; despite falling market shares
+----------------------------------------------------------------------
+
+PROMPT: The all-electric BMW i
+  [BASE FULL]    : The all-electric BMW i8 is expected to be priced between €35,000 and £45.5k (US$53m – $68.7 million), according the report.
+) This year marks the 70th anniversary of Porsche's 911 GT3 RS , a car which has become synonymous with classic automotive design by being one step ahead in every way but just behind its rivals when it comes for cost reduction or
+  [BASE REDUCED] : The all-electric BMW i8 is just a little bit more expensive than the £28,500 pricetag that Porsche claimed for the 918 Spyder. It's also got an extra 200bhp and 100lb ft of torque in both electric and petrol modes thanks to its six-speed manual gearbox, which means it makes 300kph quicker on the Autobahn compared with normal road traffic.
+ (You'll
+----------------------------------------------------------------------
+
+PROMPT: BMW located in
+  [BASE FULL]    : BMW located in North Carolina, according to the report.
+ (Photo: BMW) Story Highlights The company also is developing an electric vehicle called "M3" and a hybrid sedan that will hit showrooms this fall at dealerships around Detroit-area
+  [BASE REDUCED] : BMW located in the German city of Cologne, and it is being used as a testing ground for new designs from Audi.
+-------------------------------------------------
