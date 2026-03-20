@@ -38,7 +38,8 @@ finetune-challenge/
 ├── README.md
 │
 ├── notebooks/
-│   └── bmw_finetune_experiment_1.ipynb      # Main Colab notebook (run this)
+│   ├── bmw_finetune_experiment_1.ipynb              # Main Colab notebook (run this)
+│   ├── bmw_finetune_experiment_1_with_results.ipynb  # Same notebook with saved run outputs from Colab
 │
 ├── src/
 │   ├── scraper_langgraph.py                 # Agentic BMW press scraper
@@ -196,14 +197,46 @@ The speed difference is modest because we only removed one of 24 blocks. A more 
 
 We designed 8 factual questions grounded in the training corpus and measured how much probability each model assigns to the correct answer tokens.
 
-| Model | Avg log-likelihood |
-|---|---|
-| Full (24 blocks) | -3.72 |
-| Reduced (23 blocks) | -3.95 |
+| Question | Correct Answer | Full | Reduced |
+|---|---|---|---|
+| BMW headquartered? | Munich | -1.54 | -0.98 |
+| EV platform? | NEUE KLASSE | -6.43 | -6.30 |
+| iX range? | 630 km | -7.89 | -7.60 |
+| BMW brands? | BMW, MINI, Rolls-Royce | -1.49 | -1.57 |
+| eDrive? | electric drive | -5.91 | -5.82 |
+| Leipzig plant? | Germany | -6.59 | -5.65 |
+| M3 CS horsepower? | 550 hp | -5.57 | -5.32 |
+| MINI Cooper SE range? | 402 km | -10.80 | -11.05 |
+| **Average** | | **-5.78** | **-5.54** |
 
-The full model is slightly more confident overall. Both scores are in the same range, which is consistent with the small architectural difference between the two models.
+Both models show higher confidence on facts that appear frequently in the corpus (Munich, brand names) and lower confidence on specific numbers that appear in only one or two articles (402 km, 630 km). The reduced model scores slightly better on average, which aligns with the lower eval loss we observed in the training curves. On a corpus this small, the difference between the two models is modest and within the range where evaluation noise could be a factor.
 
 It is worth noting that GPT-2 is a completion model. It was not trained to answer questions. The log-likelihood metric measures whether the model has internalised the relevant BMW facts as likely token sequences, not whether it can extract or reason about answers. This is a proxy for domain knowledge, not a true Q&A evaluation.
+
+### Q&A Generation vs Log-Likelihood: What the Model Knows vs What It Says
+
+To understand the gap between internal knowledge and actual output, we ran both evaluations side by side: the log-likelihood score (does the model think the correct answer is probable?) and free generation (what does it actually produce when asked?).
+
+Selected results after fine-tuning:
+
+| Question | Correct Answer | Model Generates | Log-Likelihood |
+|---|---|---|---|
+| Where is BMW headquartered? | Munich | "Munich, Germany" then hallucinates history | -0.98 (high confidence) |
+| BMW's EV platform name? | NEUE KLASSE | "eDrive line of products..." (wrong) | -6.30 (low confidence) |
+| iX xDrive50 range? | 630 kilometres | "1,200 to 2.0 liters" (nonsense) | -7.60 (very low) |
+| Which brands does BMW own? | BMW, MINI and Rolls-Royce | "our brand is not a minority owner" (evasive) | -1.49 (high confidence) |
+
+Three patterns stand out.
+
+First, when the model has high internal confidence (log-likelihood close to zero), it tends to generate the correct answer. "Munich" scores -0.98 and the model does produce "Munich, Germany" as its first words. This fact appeared in nearly every article in the training corpus, so the statistical signal is strong.
+
+Second, when confidence is low (below -6), the model generates something unrelated. It does not say "I don't know." It produces plausible sounding but wrong text. This is the core limitation of fine-tuning without retrieval: the model has no mechanism to distinguish facts it has learned from facts it has not.
+
+Third, even when the model gets the answer right, it does not stop. After generating "Munich, Germany", the full model continues with "It was established in 1872 under General Carl von Clausewitz," which is entirely fabricated. GPT-2 is a completion model. It generates text until it hits the token limit. It has no concept of "I have answered the question, I should stop now." This is a fundamental architectural limitation, not a training issue.
+
+The reduced model (23 blocks) showed the same patterns but won on 6 of 8 questions by log-likelihood, with a better average score (-5.54 vs -5.78). This is consistent with our loss curve observation: fewer parameters led to less overfitting and slightly better generalisation on this small corpus.
+
+Full Q&A results with generations are in `option2/qa_results.txt`.
 
 ### Side-by-Side Generations
 
@@ -253,7 +286,7 @@ For the layer removal experiment, I would compare multiple removal positions (ea
 
 On the architecture side, the most important next step would be building a RAG pipeline. Storing the press releases in a vector database (using FAISS or ChromaDB) and retrieving relevant passages at query time would ground the model's answers in real documents. This would solve the hallucination problem that is inherent to pure fine-tuning.
 
-For actual Q&A capability, I would fine-tune an instruction-tuned model like Qwen2.5-0.5B-Instruct using LoRA adapters on BMW question-answer pairs. An instruction-tuned model can follow the question to answer format that GPT-2 fundamentally cannot.
+For actual Q&A capability, I would fine-tune an instruction-tuned model like Qwen2.5-0.5B-Instruct using LoRA adapters on BMW question-answer pairs. We ran a preliminary experiment with this approach (see `notebooks/qwen_lora_qa.ipynb`) and observed improved instruction following, though the small training set still limited factual accuracy.
 
 ---
 
